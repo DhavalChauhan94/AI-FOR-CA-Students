@@ -602,12 +602,25 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
   .course-tabs:before{ display:none; }
   .course-tabs a{ padding:6px 11px; }
 }
+/* v10: a way back to the website home */
+@media screen{
+  .course-tabs:before{ display:none !important; }
+  .course-tabs .tabs-lbl{ align-self:center; font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:rgba(241,234,219,.65); padding:0 6px 0 8px; border-left:1px solid rgba(241,234,219,.2); margin-left:2px; }
+  .course-tabs a.tab-home{ background:rgba(255,213,74,.14); color:var(--yellow); }
+}
+@media screen and (max-width: 520px){
+  .course-tabs .tabs-lbl{ display:none; }
+  .course-tabs a{ padding:6px 9px; font-size:13.5px; }
+}
+@media screen and (max-width: 360px){
+  .course-tabs a{ padding:6px 7px; font-size:12.5px; }
+}
 </style></head>
 <body>
 <div class="progress" id="progress"></div>
 <div class="wipe" id="wipe" aria-hidden="true"><span id="wipeTo"></span></div>
-<nav class="course-tabs" id="courseTabs" aria-label="Jump to your course">
-  <a href="#s4" data-course="ca">CA</a><a href="#s4" data-course="cma">CMA</a><a href="#s4" data-course="cs">CS</a>
+<nav class="course-tabs" id="courseTabs" aria-label="Website home and your course">
+  <a href="index.html" class="tab-home">&#8592; Home</a><span class="tabs-lbl">Your course</span><a href="#s4" data-course="ca">CA</a><a href="#s4" data-course="cma">CMA</a><a href="#s4" data-course="cs">CS</a>
 </nav>
 <nav class="deck-nav" aria-label="Slide controls">
   <button type="button" id="navPrev" aria-label="Previous slide">&#8593;</button>
