@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI for CA, CMA and CS students</title>
 <meta name="claude:search" content="A scrolling slide deck that teaches Indian CA, CMA and CS students to study and work with free AI tools. It moves from why to start now, through five skill levels and a free toolkit, to step-by-step study modules, before-and-after examples, course-wise problems and articleship tasks. Cream background, navy text, yellow highlights, tap-to-flip cards and a clickable contents page.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230c1330%22/%3E%3Crect x=%2212%22 y=%2236%22 width=%2240%22 height=%2210%22 rx=%223%22 fill=%22%23ffd54a%22/%3E%3Ctext x=%2232%22 y=%2236%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2222%22 fill=%22%23ffffff%22 text-anchor=%22middle%22%3EAI%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>:root{
@@ -508,10 +509,97 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 @media (max-width: 860px){ .pk-tap{ font-size:10.5px; padding:5px 8px; } .pk-c span{ font-size:12.5px; } }
 @media print{ .pk-tap, .pk-chev, .pk-step{ display:none; } .pk-c:after{ display:none; } }
 .pk-c .pk-tap span{ color:var(--ink) !important; font-size:inherit; }
+
+/* ---------- v8: background designs ---------- */
+.dg{ position:absolute !important; z-index:0 !important; pointer-events:none; }
+.dg svg{ width:100%; height:100%; display:block; overflow:visible; }
+.dg-rings{ width:440px; height:440px; right:-120px; bottom:-150px; }
+.dg-rings.big{ width:620px; height:620px; right:-170px; top:50%; bottom:auto; margin-top:-310px; }
+.dg-rings svg{ transform-origin:50% 50%; }
+.dg-rings .sat, .dg-rings .sat2{ transform-origin:200px 200px; }
+.dg-glyphs{ inset:0; }
+.dg-glyphs span{ position:absolute; font-family:var(--display); font-weight:800; color:var(--blue); opacity:.13; line-height:1; }
+.dg-glyphs.left span{ right:auto !important; left:calc(var(--gx, 0) * 1%); }
+.dg-glyphs.left span:nth-child(1){ left:4%; } .dg-glyphs.left span:nth-child(2){ left:12%; } .dg-glyphs.left span:nth-child(3){ left:2%; }
+.dg-glyphs.left span:nth-child(4){ left:20%; } .dg-glyphs.left span:nth-child(5){ left:9%; } .dg-glyphs.left span:nth-child(6){ left:26%; }
+.dg-glyphs.soft span{ opacity:.08; }
+.dg-wave{ left:0; right:0; bottom:-6px; height:150px; overflow:hidden; }
+.dg-wave svg{ width:200%; }
+.dg-wave.low{ bottom:-30px; }
+.dg-corner{ width:260px; height:260px; left:-70px; top:-70px; }
+.dg-corner.tr{ left:auto; right:-60px; top:-80px; }
+.dg-corner rect{ transform-box:fill-box; transform-origin:center; }
+.dg-hatch{ inset:0; overflow:hidden; background-image:linear-gradient(rgba(38,89,232,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(38,89,232,.08) 1px, transparent 1px); background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 75% at 92% 55%, #000 15%, transparent 72%); mask-image:radial-gradient(ellipse 60% 75% at 92% 55%, #000 15%, transparent 72%); }
+.dg-hatch .scan{ position:absolute; left:0; right:0; top:0; height:90px; background:linear-gradient(180deg, transparent, rgba(255,213,74,.35), transparent); transform:translateY(-100px); }
+.dg-dots{ inset:0; overflow:hidden; -webkit-mask-image:radial-gradient(ellipse 55% 70% at 95% 60%, #000 25%, transparent 75%); mask-image:radial-gradient(ellipse 55% 70% at 95% 60%, #000 25%, transparent 75%); }
+.dg-dots i{ position:absolute; inset:-60px; background-image:radial-gradient(rgba(12,19,48,.14) 1.4px, transparent 1.8px); background-size:26px 26px; }
+.dg-ledger{ width:330px; height:230px; right:40px; bottom:20px; opacity:.9; }
+.dg-ledger.toc{ right:60px; bottom:auto; top:120px; }
+.dg-ledger .tick{ stroke-dasharray:70; stroke-dashoffset:0; }
+
+@media screen and (prefers-reduced-motion: no-preference){
+  .slide.is-current .dg-rings svg{ animation:dgSpin 70s linear infinite; }
+  .slide.is-current .dg-rings .sat{ animation:dgSpin 14s linear infinite reverse; }
+  .slide.is-current .dg-rings .sat2{ animation:dgSpin 9s linear infinite; }
+  .slide.is-current .dg-glyphs span{ animation:dgFloat 7s ease-in-out infinite; }
+  .slide.is-current .dg-glyphs span:nth-child(2n){ animation-duration:9s; }
+  .slide.is-current .dg-wave svg{ animation:dgSlide 18s linear infinite; }
+  .slide.is-current .dg-corner .c1{ animation:dgTilt 9s ease-in-out infinite; }
+  .slide.is-current .dg-corner .c2{ animation:dgBob 7s ease-in-out infinite; }
+  .slide.is-current .dg-hatch .scan{ animation:dgScan 6s ease-in-out infinite; }
+  .slide.is-current .dg-dots i{ animation:dgDrift 16s linear infinite; }
+  .slide.is-current .dg-ledger .rows path{ animation:dgRow 4s ease-in-out infinite; transform-box:fill-box; transform-origin:left center; }
+  .slide.is-current .dg-ledger .rows path:nth-child(2){ animation-delay:.4s; } .slide.is-current .dg-ledger .rows path:nth-child(3){ animation-delay:.8s; }
+  .slide.is-current .dg-ledger .rows path:nth-child(4){ animation-delay:.2s; } .slide.is-current .dg-ledger .rows path:nth-child(5){ animation-delay:.6s; } .slide.is-current .dg-ledger .rows path:nth-child(6){ animation-delay:1s; }
+  .slide.is-current .dg-ledger .tick{ animation:dgTick 4s ease-in-out infinite; }
+}
+@keyframes dgSpin{ to{ transform:rotate(360deg); } }
+@keyframes dgFloat{ 0%,100%{ transform:translateY(0) rotate(0); } 50%{ transform:translateY(-18px) rotate(6deg); } }
+@keyframes dgSlide{ to{ transform:translateX(-50%); } }
+@keyframes dgTilt{ 0%,100%{ transform:rotate(0); } 50%{ transform:rotate(12deg); } }
+@keyframes dgBob{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(-10px,12px); } }
+@keyframes dgScan{ 0%{ transform:translateY(-100px); } 100%{ transform:translateY(760px); } }
+@keyframes dgDrift{ to{ transform:translate(26px,26px); } }
+@keyframes dgRow{ 0%,100%{ transform:scaleX(1); } 50%{ transform:scaleX(.55); } }
+@keyframes dgTick{ 0%,30%{ stroke-dashoffset:70; } 60%,100%{ stroke-dashoffset:0; } }
+@media (max-width: 860px){
+  .dg-rings{ width:300px; height:300px; right:-130px; bottom:-120px; }
+  .dg-rings.big{ width:380px; height:380px; right:-170px; margin-top:-190px; }
+  .dg-ledger{ width:220px; height:150px; right:-20px; bottom:10px; opacity:.6; }
+  .dg-ledger.toc{ top:auto; bottom:20px; }
+  .dg-corner{ width:180px; height:180px; }
+  .dg-glyphs span{ opacity:.09; }
+}
+@media print{ .dg-hatch .scan{ display:none; } .course-tabs{ display:none !important; } }
+
+/* ---------- v8: course tabs on top ---------- */
+.course-tabs{ display:none; }
+@media screen{
+  .course-tabs{ display:flex; position:fixed; top:10px; left:50%; transform:translateX(-50%); z-index:97; gap:4px; padding:4px; border-radius:999px;
+    background:rgba(12,19,48,.92); box-shadow:0 10px 26px rgba(12,19,48,.25); transition:transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+  .course-tabs:before{ content:"Your course"; align-self:center; font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:rgba(241,234,219,.65); padding:0 8px 0 12px; }
+  .course-tabs a{ font-family:var(--display); font-weight:800; font-size:15px; letter-spacing:-.01em; color:var(--cream); text-decoration:none; padding:7px 16px; border-radius:999px; transition:background .2s, color .2s; }
+  .course-tabs a:hover{ background:rgba(255,213,74,.18); }
+  .course-tabs a.on{ background:var(--yellow); color:var(--ink); }
+  .course-tabs.away{ transform:translate(-50%, -70px); opacity:0; }
+}
+@media screen and (max-width: 860px){
+  .course-tabs{ top:8px; }
+  .course-tabs:before{ font-size:9.5px; padding:0 4px 0 10px; }
+  .course-tabs a{ font-size:14px; padding:6px 12px; }
+}
+.stage{ isolation:isolate; }
+.dg{ z-index:-1 !important; }
+.slide.cover .dg-rings.big{ right:-330px; }
+@media (max-width: 860px){ .slide.cover .dg-rings.big{ right:-230px; } }
 </style></head>
 <body>
 <div class="progress" id="progress"></div>
 <div class="wipe" id="wipe" aria-hidden="true"><span id="wipeTo"></span></div>
+<nav class="course-tabs" id="courseTabs" aria-label="Jump to your course">
+  <a href="#s4" data-course="ca">CA</a><a href="#s4" data-course="cma">CMA</a><a href="#s4" data-course="cs">CS</a>
+</nav>
 <nav class="deck-nav" aria-label="Slide controls">
   <button type="button" id="navPrev" aria-label="Previous slide">&#8593;</button>
   <span id="navCount">01 / 53</span>
@@ -521,6 +609,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 </nav>
 <section class="slide cover" id="s1"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings big" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div><div class="dg dg-glyphs left" aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div>
 
 <div class="title-decor reveal">AI for CA · CMA · CS students · A three-phase programme</div>
 <h1 class="reveal center">Start with AI <span class="blue">now.</span><br>Or spend your career<br><span class="hl">catching up.</span></h1>
@@ -531,6 +625,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide about-slide" id="s2"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-corner " aria-hidden="true"><svg viewBox="0 0 300 300"><g fill="none">
+<rect class="c1" x="40" y="40" width="120" height="120" rx="14" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<rect class="c2" x="110" y="110" width="140" height="140" rx="18" fill="#ffd54a" fill-opacity=".22"/>
+<path class="c3" d="M30 250 L90 190" stroke="#0c1330" stroke-opacity=".12" stroke-width="2" stroke-dasharray="4 8"/></g></svg></div><div class="dg dg-glyphs soft" aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div>
 
 <div class="kicker reveal">Who's teaching and what you get</div>
 <h2 class="reveal">Dhaval Chauhan. I build AI for <span class="hl">real finance work.</span></h2>
@@ -560,6 +658,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide toc-slide" id="s3"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-ledger toc" aria-hidden="true"><svg viewBox="0 0 320 220"><g stroke="#0c1330" stroke-opacity=".14" stroke-width="2" fill="none">
+<path d="M20 40 H300"/><path d="M160 40 V200"/></g>
+<g font-family="monospace" font-size="16" fill="#2659e8" fill-opacity=".28"><text x="70" y="28">Dr</text><text x="220" y="28">Cr</text></g>
+<g class="rows" stroke="#2659e8" stroke-opacity=".18" stroke-width="6" stroke-linecap="round">
+<path d="M40 70 H120"/><path d="M40 100 H100"/><path d="M40 130 H130"/><path d="M190 70 H260"/><path d="M190 100 H280"/><path d="M190 130 H240"/></g>
+<path class="tick" d="M200 168 l14 14 l28 -30" stroke="#ffd54a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="dg dg-dots " aria-hidden="true"><i></i></div>
 
 <div class="kicker reveal">Contents</div>
 <h2 class="reveal">What's <span class="hl">inside.</span></h2>
@@ -569,6 +673,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide picker-slide" id="s4"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-hatch " aria-hidden="true"><i class="scan"></i></div><div class="dg dg-corner tr" aria-hidden="true"><svg viewBox="0 0 300 300"><g fill="none">
+<rect class="c1" x="40" y="40" width="120" height="120" rx="14" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<rect class="c2" x="110" y="110" width="140" height="140" rx="18" fill="#ffd54a" fill-opacity=".22"/>
+<path class="c3" d="M30 250 L90 190" stroke="#0c1330" stroke-opacity=".12" stroke-width="2" stroke-dasharray="4 8"/></g></svg></div>
 
 <div class="kicker reveal">Pick your course, then your level</div>
 <h2 class="reveal pk-h">What will <span class="hl">you</span> get from this course?</h2>
@@ -624,6 +732,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s5"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-corner " aria-hidden="true"><svg viewBox="0 0 300 300"><g fill="none">
+<rect class="c1" x="40" y="40" width="120" height="120" rx="14" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<rect class="c2" x="110" y="110" width="140" height="140" rx="18" fill="#ffd54a" fill-opacity=".22"/>
+<path class="c3" d="M30 250 L90 190" stroke="#0c1330" stroke-opacity=".12" stroke-width="2" stroke-dasharray="4 8"/></g></svg></div>
 
 <div class="kicker reveal">Why now · the exams</div>
 <h2 class="reveal">Most students <span class="hl">don't clear</span> on the first try.</h2>
@@ -639,6 +751,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s6"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div>
 
 <div class="kicker reveal">Why now · the jobs</div>
 <h2 class="reveal">Employers have <span class="blue">already decided.</span></h2>
@@ -653,6 +766,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s7"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings " aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div>
 
 <div class="kicker reveal">Why now · your own institute</div>
 <h2 class="reveal">"Without AI, no chartered accountant<br>can <span class="hl">survive.</span>"</h2>
@@ -668,6 +787,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s8"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-wave " aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="kicker reveal">Why this programme</div>
 <h2 class="reveal">Most AI tips stop here. <span class="blue">We go further.</span></h2>
@@ -693,6 +816,15 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide divider" id="s9"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings big" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div><div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div><div class="dg dg-wave low" aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="title-decor reveal">Part one</div>
 <h1 class="reveal center">What you'll get<br>at <span class="hl">each level.</span></h1>
@@ -702,6 +834,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s10"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-ledger " aria-hidden="true"><svg viewBox="0 0 320 220"><g stroke="#0c1330" stroke-opacity=".14" stroke-width="2" fill="none">
+<path d="M20 40 H300"/><path d="M160 40 V200"/></g>
+<g font-family="monospace" font-size="16" fill="#2659e8" fill-opacity=".28"><text x="70" y="28">Dr</text><text x="220" y="28">Cr</text></g>
+<g class="rows" stroke="#2659e8" stroke-opacity=".18" stroke-width="6" stroke-linecap="round">
+<path d="M40 70 H120"/><path d="M40 100 H100"/><path d="M40 130 H130"/><path d="M190 70 H260"/><path d="M190 100 H280"/><path d="M190 130 H240"/></g>
+<path class="tick" d="M200 168 l14 14 l28 -30" stroke="#ffd54a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
 <div class="kicker reveal">The ladder</div>
 <h2 class="reveal">Five levels. <span class="blue">One climb.</span></h2>
@@ -717,6 +855,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s11"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-dots " aria-hidden="true"><i></i></div>
 
 <div class="kicker reveal">Level 1 · Ask</div>
 <h2 class="reveal">Get answers that fit <span class="hl">you</span>.</h2>
@@ -733,6 +872,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s12"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-corner " aria-hidden="true"><svg viewBox="0 0 300 300"><g fill="none">
+<rect class="c1" x="40" y="40" width="120" height="120" rx="14" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<rect class="c2" x="110" y="110" width="140" height="140" rx="18" fill="#ffd54a" fill-opacity=".22"/>
+<path class="c3" d="M30 250 L90 190" stroke="#0c1330" stroke-opacity=".12" stroke-width="2" stroke-dasharray="4 8"/></g></svg></div>
 
 <div class="kicker reveal">Level 2 · Learn</div>
 <h2 class="reveal">Turn your syllabus into <span class="hl">videos, podcasts and tests</span>.</h2>
@@ -749,6 +892,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s13"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div>
 
 <div class="kicker reveal">Level 3 · Build</div>
 <h2 class="reveal">Build <span class="hl">your own assistants</span>.</h2>
@@ -765,6 +909,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s14"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings " aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div>
 
 <div class="kicker reveal">Level 4 · Work</div>
 <h2 class="reveal">Do <span class="hl">training work</span> faster and better.</h2>
@@ -781,6 +931,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s15"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-wave " aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="kicker reveal">Level 5 · Automate</div>
 <h2 class="reveal">Let <span class="hl">AI finish the task</span>.</h2>
@@ -797,6 +951,15 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide divider" id="s16"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings big" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div><div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div><div class="dg dg-wave low" aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="title-decor reveal">Part two</div>
 <h1 class="reveal center">Which AI,<br><span class="hl">where and why.</span></h1>
@@ -806,6 +969,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s17"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-ledger " aria-hidden="true"><svg viewBox="0 0 320 220"><g stroke="#0c1330" stroke-opacity=".14" stroke-width="2" fill="none">
+<path d="M20 40 H300"/><path d="M160 40 V200"/></g>
+<g font-family="monospace" font-size="16" fill="#2659e8" fill-opacity=".28"><text x="70" y="28">Dr</text><text x="220" y="28">Cr</text></g>
+<g class="rows" stroke="#2659e8" stroke-opacity=".18" stroke-width="6" stroke-linecap="round">
+<path d="M40 70 H120"/><path d="M40 100 H100"/><path d="M40 130 H130"/><path d="M190 70 H260"/><path d="M190 100 H280"/><path d="M190 130 H240"/></g>
+<path class="tick" d="M200 168 l14 14 l28 -30" stroke="#ffd54a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
 <div class="kicker reveal">Your free toolkit</div>
 <h2 class="reveal">The right tool <span class="blue">for each job.</span></h2>
@@ -824,6 +993,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s18"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-dots " aria-hidden="true"><i></i></div>
 
 <div class="kicker reveal">Your free toolkit · six more</div>
 <h2 class="reveal">For writing, slides, <span class="blue">diagrams and video.</span></h2>
@@ -842,6 +1012,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s19"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-corner " aria-hidden="true"><svg viewBox="0 0 300 300"><g fill="none">
+<rect class="c1" x="40" y="40" width="120" height="120" rx="14" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<rect class="c2" x="110" y="110" width="140" height="140" rx="18" fill="#ffd54a" fill-opacity=".22"/>
+<path class="c3" d="M30 250 L90 190" stroke="#0c1330" stroke-opacity=".12" stroke-width="2" stroke-dasharray="4 8"/></g></svg></div>
 
 <div class="kicker reveal">Which AI for which job</div>
 <h2 class="reveal">Open the <span class="hl">right tab</span> first.</h2>
@@ -860,6 +1034,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s20"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div>
 
 <div class="kicker reveal">Before the season ends</div>
 <h2 class="reveal">Students in India: <span class="blue">check this offer.</span></h2>
@@ -875,6 +1050,15 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide divider" id="s21"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings big" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div><div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div><div class="dg dg-wave low" aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="title-decor reveal">Part three</div>
 <h1 class="reveal center">Study smarter.<br><span class="hl">See the difference.</span></h1>
@@ -884,6 +1068,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s22"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-wave " aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="kicker reveal">Module 1 · The one habit</div>
 <h2 class="reveal">The <span class="hl">4 Questions</span> framework.</h2>
@@ -900,6 +1088,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s23"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-hatch " aria-hidden="true"><i class="scan"></i></div>
 
 <div class="kicker reveal">Easy examples · the 4 Questions</div>
 <h2 class="reveal">Same question, <span class="hl">better prompt.</span></h2>
@@ -922,6 +1111,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s24"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-ledger " aria-hidden="true"><svg viewBox="0 0 320 220"><g stroke="#0c1330" stroke-opacity=".14" stroke-width="2" fill="none">
+<path d="M20 40 H300"/><path d="M160 40 V200"/></g>
+<g font-family="monospace" font-size="16" fill="#2659e8" fill-opacity=".28"><text x="70" y="28">Dr</text><text x="220" y="28">Cr</text></g>
+<g class="rows" stroke="#2659e8" stroke-opacity=".18" stroke-width="6" stroke-linecap="round">
+<path d="M40 70 H120"/><path d="M40 100 H100"/><path d="M40 130 H130"/><path d="M190 70 H260"/><path d="M190 100 H280"/><path d="M190 130 H240"/></g>
+<path class="tick" d="M200 168 l14 14 l28 -30" stroke="#ffd54a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
 <div class="kicker reveal">Module 2 · Your syllabus as videos</div>
 <h2 class="reveal">Watch your study material <span class="blue">as an explainer.</span></h2>
@@ -938,6 +1133,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s25"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-dots " aria-hidden="true"><i></i></div>
 
 <div class="kicker reveal">By hand vs free AI · notes and videos</div>
 <h2 class="reveal">An evening of notes, <span class="blue">done in one sitting.</span></h2>
@@ -956,6 +1152,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s26"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-corner " aria-hidden="true"><svg viewBox="0 0 300 300"><g fill="none">
+<rect class="c1" x="40" y="40" width="120" height="120" rx="14" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<rect class="c2" x="110" y="110" width="140" height="140" rx="18" fill="#ffd54a" fill-opacity=".22"/>
+<path class="c3" d="M30 250 L90 190" stroke="#0c1330" stroke-opacity=".12" stroke-width="2" stroke-dasharray="4 8"/></g></svg></div>
 
 <div class="kicker reveal">Module 3 · Podcast and Q&amp;A</div>
 <h2 class="reveal">Revise on the train. <span class="hl">Test yourself after.</span></h2>
@@ -974,6 +1174,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s27"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div>
 
 <div class="kicker reveal">Easy example · podcast plus quiz</div>
 <h2 class="reveal">Listen on the train. <span class="hl">Test on the platform.</span></h2>
@@ -992,6 +1193,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s28"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings " aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div>
 
 <div class="kicker reveal">Module 4 · Make your own paper</div>
 <h2 class="reveal">Your own mock test, <span class="blue">your exam's pattern.</span></h2>
@@ -1012,6 +1219,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s29"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-wave " aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="kicker reveal">Module 5 · Check your own answer</div>
 <h2 class="reveal">Mark yourself like <span class="hl">the examiner would.</span></h2>
@@ -1027,6 +1238,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s30"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-hatch " aria-hidden="true"><i class="scan"></i></div>
 
 <div class="kicker reveal">By hand vs free AI · practice papers</div>
 <h2 class="reveal">Unlimited papers, <span class="blue">marked instantly.</span></h2>
@@ -1045,6 +1257,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s31"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-ledger " aria-hidden="true"><svg viewBox="0 0 320 220"><g stroke="#0c1330" stroke-opacity=".14" stroke-width="2" fill="none">
+<path d="M20 40 H300"/><path d="M160 40 V200"/></g>
+<g font-family="monospace" font-size="16" fill="#2659e8" fill-opacity=".28"><text x="70" y="28">Dr</text><text x="220" y="28">Cr</text></g>
+<g class="rows" stroke="#2659e8" stroke-opacity=".18" stroke-width="6" stroke-linecap="round">
+<path d="M40 70 H120"/><path d="M40 100 H100"/><path d="M40 130 H130"/><path d="M190 70 H260"/><path d="M190 100 H280"/><path d="M190 130 H240"/></g>
+<path class="tick" d="M200 168 l14 14 l28 -30" stroke="#ffd54a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
 <div class="kicker reveal">Easy example · try it now</div>
 <h2 class="reveal">One MCQ. <span class="hl">One checked answer.</span></h2>
@@ -1058,6 +1276,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s32"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-dots " aria-hidden="true"><i></i></div>
 
 <div class="kicker reveal">Module 7 · Research and visuals</div>
 <h2 class="reveal">Find it with sources. <span class="blue">Show it as a picture.</span></h2>
@@ -1072,6 +1291,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s33"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-corner " aria-hidden="true"><svg viewBox="0 0 300 300"><g fill="none">
+<rect class="c1" x="40" y="40" width="120" height="120" rx="14" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<rect class="c2" x="110" y="110" width="140" height="140" rx="18" fill="#ffd54a" fill-opacity=".22"/>
+<path class="c3" d="M30 250 L90 190" stroke="#0c1330" stroke-opacity=".12" stroke-width="2" stroke-dasharray="4 8"/></g></svg></div>
 
 <div class="kicker reveal">By hand vs free AI · doubts and amendments</div>
 <h2 class="reveal">Stuck at 2 AM? <span class="blue">Not any more.</span></h2>
@@ -1094,6 +1317,15 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide divider" id="s34"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings big" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div><div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div><div class="dg dg-wave low" aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="title-decor reveal">Part four</div>
 <h1 class="reveal center">Build your<br><span class="hl">own assistants.</span></h1>
@@ -1103,6 +1335,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s35"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings " aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div>
 
 <div class="kicker reveal">Module 6 · Build your own assistants</div>
 <h2 class="reveal">Stop retyping prompts. <span class="blue">Build once, reuse daily.</span></h2>
@@ -1122,6 +1360,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s36"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-wave " aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="kicker reveal">Module 6 · Five assistants to build</div>
 <h2 class="reveal">Your starter set of <span class="hl">assistants.</span></h2>
@@ -1137,6 +1379,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s37"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-hatch " aria-hidden="true"><i class="scan"></i></div>
 
 <div class="kicker reveal">Easy example · a Gem you can copy</div>
 <h2 class="reveal">Type it once. <span class="hl">Use it every day.</span></h2>
@@ -1153,6 +1396,15 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide divider" id="s38"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings big" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div><div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div><div class="dg dg-wave low" aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="title-decor reveal">Part five</div>
 <h1 class="reveal center">Your real problems,<br><span class="hl">solved step by step.</span></h1>
@@ -1162,6 +1414,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s39"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-dots " aria-hidden="true"><i></i></div>
 
 <div class="kicker reveal">Common to CA, CMA and CS</div>
 <h2 class="reveal">Same struggles. <span class="blue">Same fixes.</span></h2>
@@ -1180,6 +1433,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide dense" id="s40"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-corner " aria-hidden="true"><svg viewBox="0 0 300 300"><g fill="none">
+<rect class="c1" x="40" y="40" width="120" height="120" rx="14" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<rect class="c2" x="110" y="110" width="140" height="140" rx="18" fill="#ffd54a" fill-opacity=".22"/>
+<path class="c3" d="M30 250 L90 190" stroke="#0c1330" stroke-opacity=".12" stroke-width="2" stroke-dasharray="4 8"/></g></svg></div>
 
 <div class="kicker reveal">Entry level</div>
 <h2 class="reveal">CA Foundation · CMA Foundation · CSEET</h2>
@@ -1189,6 +1446,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide dense" id="s41"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div>
 
 <div class="kicker reveal">Middle level</div>
 <h2 class="reveal">CA Inter · CMA Inter · CS Executive</h2>
@@ -1198,6 +1456,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide dense" id="s42"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings " aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div>
 
 <div class="kicker reveal">Final level</div>
 <h2 class="reveal">CA Final · CMA Final · CS Professional</h2>
@@ -1207,6 +1471,15 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide divider" id="s43"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings big" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div><div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div><div class="dg dg-wave low" aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="title-decor reveal">Part six</div>
 <h1 class="reveal center">Articleship<br>and <span class="hl">training.</span></h1>
@@ -1216,6 +1489,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s44"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-hatch " aria-hidden="true"><i class="scan"></i></div>
 
 <div class="kicker reveal">During training</div>
 <h2 class="reveal">Articleship and training: <span class="hl">the long stretch.</span></h2>
@@ -1230,6 +1504,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s45"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-ledger " aria-hidden="true"><svg viewBox="0 0 320 220"><g stroke="#0c1330" stroke-opacity=".14" stroke-width="2" fill="none">
+<path d="M20 40 H300"/><path d="M160 40 V200"/></g>
+<g font-family="monospace" font-size="16" fill="#2659e8" fill-opacity=".28"><text x="70" y="28">Dr</text><text x="220" y="28">Cr</text></g>
+<g class="rows" stroke="#2659e8" stroke-opacity=".18" stroke-width="6" stroke-linecap="round">
+<path d="M40 70 H120"/><path d="M40 100 H100"/><path d="M40 130 H130"/><path d="M190 70 H260"/><path d="M190 100 H280"/><path d="M190 130 H240"/></g>
+<path class="tick" d="M200 168 l14 14 l28 -30" stroke="#ffd54a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
 <div class="kicker reveal">By hand vs free AI · recos (dummy data only)</div>
 <h2 class="reveal">Recos that explain <span class="hl">themselves.</span></h2>
@@ -1248,6 +1528,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s46"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-dots " aria-hidden="true"><i></i></div>
 
 <div class="kicker reveal">By hand vs free AI · drafting and summaries</div>
 <h2 class="reveal">From blank page <span class="blue">to first draft.</span></h2>
@@ -1270,6 +1551,15 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide divider" id="s47"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings big" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div><div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div><div class="dg dg-wave low" aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="title-decor reveal">Part seven</div>
 <h1 class="reveal center">Three sessions,<br><span class="hl">in depth.</span></h1>
@@ -1279,6 +1569,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s48"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-glyphs " aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div>
 
 <div class="kicker reveal">Phase 1 · Entry level</div>
 <h2 class="reveal">Study smarter <span class="blue">from day one.</span></h2>
@@ -1289,6 +1580,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s49"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings " aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div>
 
 <div class="kicker reveal">Phase 2 · Middle level</div>
 <h2 class="reveal">Build your <span class="hl">own assistants.</span></h2>
@@ -1299,6 +1596,10 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s50"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-wave " aria-hidden="true"><svg viewBox="0 0 2560 160" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">
+<path d="M0 60 Q40 34 80 60 T160 60 Q200 34 240 60 T320 60 Q360 34 400 60 T480 60 Q520 34 560 60 T640 60 Q680 34 720 60 T800 60 Q840 34 880 60 T960 60 Q1000 34 1040 60 T1120 60 Q1160 34 1200 60 T1280 60 Q1320 34 1360 60 T1440 60 Q1480 34 1520 60 T1600 60 Q1640 34 1680 60 T1760 60 Q1800 34 1840 60 T1920 60 Q1960 34 2000 60 T2080 60 Q2120 34 2160 60 T2240 60 Q2280 34 2320 60 T2400 60 Q2440 34 2480 60 T2560 60" stroke="#2659e8" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 95 Q40 77 80 95 T160 95 Q200 77 240 95 T320 95 Q360 77 400 95 T480 95 Q520 77 560 95 T640 95 Q680 77 720 95 T800 95 Q840 77 880 95 T960 95 Q1000 77 1040 95 T1120 95 Q1160 77 1200 95 T1280 95 Q1320 77 1360 95 T1440 95 Q1480 77 1520 95 T1600 95 Q1640 77 1680 95 T1760 95 Q1800 77 1840 95 T1920 95 Q1960 77 2000 95 T2080 95 Q2120 77 2160 95 T2240 95 Q2280 77 2320 95 T2400 95 Q2440 77 2480 95 T2560 95" stroke="#ffd54a" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 125 Q40 113 80 125 T160 125 Q200 113 240 125 T320 125 Q360 113 400 125 T480 125 Q520 113 560 125 T640 125 Q680 113 720 125 T800 125 Q840 113 880 125 T960 125 Q1000 113 1040 125 T1120 125 Q1160 113 1200 125 T1280 125 Q1320 113 1360 125 T1440 125 Q1480 113 1520 125 T1600 125 Q1640 113 1680 125 T1760 125 Q1800 113 1840 125 T1920 125 Q1960 113 2000 125 T2080 125 Q2120 113 2160 125 T2240 125 Q2280 113 2320 125 T2400 125 Q2440 113 2480 125 T2560 125" stroke="#2659e8" stroke-opacity=".09" stroke-width="2"/></g></svg></div>
 
 <div class="kicker reveal">Phase 3 · Final level and training</div>
 <h2 class="reveal">Work like a <span class="blue">professional with AI.</span></h2>
@@ -1309,6 +1610,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s51"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-hatch " aria-hidden="true"><i class="scan"></i></div>
 
 <div class="kicker reveal">Rules of trust</div>
 <h2 class="reveal">AI is a <span class="hl">coach</span>, not a shortcut.</h2>
@@ -1322,6 +1624,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide " id="s52"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-ledger " aria-hidden="true"><svg viewBox="0 0 320 220"><g stroke="#0c1330" stroke-opacity=".14" stroke-width="2" fill="none">
+<path d="M20 40 H300"/><path d="M160 40 V200"/></g>
+<g font-family="monospace" font-size="16" fill="#2659e8" fill-opacity=".28"><text x="70" y="28">Dr</text><text x="220" y="28">Cr</text></g>
+<g class="rows" stroke="#2659e8" stroke-opacity=".18" stroke-width="6" stroke-linecap="round">
+<path d="M40 70 H120"/><path d="M40 100 H100"/><path d="M40 130 H130"/><path d="M190 70 H260"/><path d="M190 100 H280"/><path d="M190 130 H240"/></g>
+<path class="tick" d="M200 168 l14 14 l28 -30" stroke="#ffd54a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
 <div class="kicker reveal">After each session</div>
 <h2 class="reveal">14 days. <span class="hl">One build a day.</span></h2>
@@ -1340,6 +1648,12 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
 <div class="brand">AI for CA · CMA · CS students</div>
 </div></section><section class="slide cover" id="s53"><div class="stage">
 <div class="glow"></div>
+<div class="dg dg-rings big" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
+<circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" stroke-opacity=".12"/>
+<circle cx="200" cy="200" r="112" stroke-opacity=".16" stroke-dasharray="46 16" stroke-width="2"/>
+<circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
+<g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div><div class="dg dg-glyphs left" aria-hidden="true"><span style="right:12%;top:18%;font-size:54px;animation-delay:-0.0s">₹</span><span style="right:26%;top:70%;font-size:40px;animation-delay:-1.3s">%</span><span style="right:6%;top:62%;font-size:46px;animation-delay:-2.6s">Σ</span><span style="right:34%;top:30%;font-size:34px;animation-delay:-3.9s">+</span><span style="right:18%;top:86%;font-size:30px;animation-delay:-5.2s">÷</span><span style="right:40%;top:52%;font-size:36px;animation-delay:-6.5s">=</span></div>
 
 <div class="title-decor reveal">One line to remember</div>
 <h1 class="reveal center">Better questions.<br><span class="hl">Better answers.</span><br><span class="blue">Better professional.</span></h1>
@@ -1507,6 +1821,41 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
       if (idx > -1){ e.preventDefault(); go(idx); }
     });
   });
+
+  // Course tabs on top: open page 4 with that course already picked
+  var tabs = document.getElementById('courseTabs');
+  function syncTabs(){
+    if (!tabs) return;
+    tabs.querySelectorAll('a').forEach(function(a){
+      var r = document.getElementById('pk-' + a.getAttribute('data-course'));
+      a.classList.toggle('on', !!(r && r.checked));
+    });
+  }
+  if (tabs){
+    tabs.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var r = document.getElementById('pk-' + a.getAttribute('data-course'));
+        var target = document.getElementById('s4');
+        if (!r || !target) return;
+        e.preventDefault();
+        r.checked = true; syncTabs();
+        go(slides.indexOf(target));
+      });
+    });
+    document.querySelectorAll('.picker > .pk-r').forEach(function(r){ r.addEventListener('change', syncTabs); });
+    // On phones, tuck the tabs away while scrolling down and bring them back on the way up
+    var lastY = window.scrollY, tabTick = false;
+    window.addEventListener('scroll', function(){
+      if (tabTick) return; tabTick = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY;
+        if (narrow()) tabs.classList.toggle('away', y > lastY + 4 && y > 80);
+        else tabs.classList.remove('away');
+        if (Math.abs(y - lastY) > 4) lastY = y;
+        tabTick = false;
+      });
+    }, { passive:true });
+  }
 
   // Tap to flip; tap to reveal answers (keyboard: Enter or Space)
   function tapToggle(sel, cls){
