@@ -512,6 +512,17 @@ html.motion .in .hl, html.motion .hl.in{ background-size:100% 42%; }
 .lw{ grid-template-columns:minmax(0,1fr); min-width:0; }
 .lw-row, .lw-mask{ min-width:0; max-width:100%; }
 #tools > .wrap{ width:100%; min-width:0; }
+.path-steps{ list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; counter-reset:none; }
+.path-steps li{ position:relative; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; }
+.path-steps li:not(:last-child):after{ content:"\2192"; position:absolute; right:-13px; top:50%; transform:translateY(-50%); color:var(--blue); font-weight:800; z-index:1; }
+.path-steps .ps-n{ display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--yellow); font-family:var(--display); font-weight:800; }
+.path-steps b{ display:block; font-family:var(--display); font-size:19px; margin-top:8px; }
+.path-steps p{ font-size:14.5px; margin-top:4px; }
+.path-steps i{ display:inline-block; margin-top:10px; font-style:normal; font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; background:var(--yellow); color:var(--ink); padding:3px 8px; border-radius:999px; }
+.path-steps li.later{ border-style:dashed; background:transparent; }
+.path-steps li.later i{ background:transparent; border:1px solid var(--line2); color:var(--grey); }
+@media (max-width: 980px){ .path-steps{ grid-template-columns:1fr 1fr; } .path-steps li:nth-child(2):after{ display:none; } }
+@media (max-width: 640px){ .path-steps{ grid-template-columns:1fr; } .path-steps li:after{ display:none; } }
 </style></head>
 <body class="p-home">
 <header class="top"><a class="logo" href="index.html" aria-label="Home"><span>AI</span><em> for CA · CMA · CS</em></a>
@@ -575,7 +586,7 @@ html.motion .in .hl, html.motion .hl.in{ background-size:100% 42%; }
 <circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
 <g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div><div class="wrap">
 <div class="kicker rv">How the 5 weekends work</div><h2 class="rv">Basic to advanced. <span class="hl">Taught live.</span></h2><p class="lede rv">One hour on Saturday and one on Sunday, for 5 weekends, with time for questions. The basics take one weekend, so the rest goes into work most AI courses never reach.</p>
-<div class="phases mt32"><div class="ph rv"><span class="ph-n">Basic</span><b>Weekend 1</b><p>A quick start for everyone: how to ask AI well and learn from your own study material. Then we move on.</p></div><div class="ph rv"><span class="ph-n">Core</span><b>Weekends 2 and 3</b><p>Exam practice and your own AI assistants, built around your course.</p></div><div class="ph rv"><span class="ph-n">Advanced</span><b>Weekends 4 and 5</b><p>Articleship and training work, then your first AI agent, built on a free plan with dummy data.</p></div></div><ol class="chal days5 mt24"><li class="rv"><span>Weekend 1</span>Fast start: ask well, learn from your own material</li><li class="rv"><span>Weekend 2</span>Practise and check like an examiner</li><li class="rv"><span>Weekend 3</span>Build your own AI assistants</li><li class="rv"><span>Weekend 4</span>Articleship and training, the smart way</li><li class="rv"><span>Weekend 5</span>Build your first AI agent</li></ol>
+<div class="phases mt32"><div class="ph rv"><span class="ph-n">Basic</span><b>Weekend 1</b><p>A quick start for everyone: how to ask AI well and learn from your own study material. Then we move on.</p></div><div class="ph rv"><span class="ph-n">Core</span><b>Weekends 2 and 3</b><p>Exam practice and your own AI assistants, built around your course.</p></div><div class="ph rv"><span class="ph-n">Advanced</span><b>Weekends 4 and 5</b><p>Articleship and training work, then your own Skills and Projects, built on a free plan with dummy data.</p></div></div><ol class="chal days5 mt24"><li class="rv"><span>Weekend 1</span>Fast start: ask well, learn from your own material</li><li class="rv"><span>Weekend 2</span>Practise and check like an examiner</li><li class="rv"><span>Weekend 3</span>Build your own AI assistants</li><li class="rv"><span>Weekend 4</span>Articleship and training, the smart way</li><li class="rv"><span>Weekend 5</span>Build your own Skills and Projects</li></ol>
 <div class="cta rv"><a class="btn" href="ca.html">CA path</a><a class="btn" href="cma.html">CMA path</a><a class="btn" href="cs.html">CS path</a></div></div></section>
 <section class="sec" id="tools"><div class="dg dg-ledger " aria-hidden="true"><svg viewBox="0 0 320 220"><g stroke="#0c1330" stroke-opacity=".14" stroke-width="2" fill="none">
 <path d="M20 40 H300"/><path d="M160 40 V200"/></g>
