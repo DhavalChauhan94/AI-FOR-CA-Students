@@ -1849,6 +1849,7 @@ table.compact td{ padding:9px 12px; font-size:15.5px; }
       if (tabTick) return; tabTick = true;
       requestAnimationFrame(function(){
         var y = window.scrollY;
+        if (navLock){ lastY = y; tabTick = false; return; }
         if (narrow()) tabs.classList.toggle('away', y > lastY + 4 && y > 80);
         else tabs.classList.remove('away');
         if (Math.abs(y - lastY) > 4) lastY = y;
