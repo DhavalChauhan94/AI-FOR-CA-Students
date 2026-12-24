@@ -532,6 +532,21 @@ html.motion .in .hl, html.motion .hl.in{ background-size:100% 42%; }
 }
 @media (max-width: 360px){ .tabs .tab{ font-size:12.5px; padding:6px 7px; } }
 @media (max-width: 330px){ .tabs .tab{ font-size:12px; padding:6px 6px; } }
+
+/* one header row for the by-hand vs free AI examples; labels only when the rows stack */
+.pk-exh{ display:grid; grid-template-columns:1fr 1.25fr; gap:12px; padding:2px 0 6px; border-bottom:1px solid var(--line2); }
+.pk-exh span{ font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; color:var(--coral); }
+.pk-exh span + span{ color:var(--blue); }
+.pk-exh + .pk-ex{ border-top:none; }
+.pk-ex .hand:before, .pk-ex .ai:before{ display:none; }
+@media (max-width: 640px){
+  .pk-exh{ display:none; }
+  .pk-ex{ gap:6px !important; padding:10px 0 !important; }
+  .pk-ex .hand:before, .pk-ex .ai:before{ display:block; margin-bottom:2px; }
+}
+
+.kpi .n{ white-space:nowrap; }
+@media (max-width: 640px){ .pk-ex .hand:before{ content:"By hand"; } .pk-ex .ai:before{ content:"With free AI"; } }
 </style></head>
 <body class="p-art">
 <header class="top"><a class="logo" href="index.html" aria-label="Home">Dhaval Chauhan<em> · CA · CMA · CS</em></a>
@@ -574,7 +589,7 @@ html.motion .in .hl, html.motion .hl.in{ background-size:100% 42%; }
 <circle cx="200" cy="200" r="72" stroke-opacity=".1"/></g>
 <g class="sat"><circle cx="200" cy="10" r="7" fill="#ffd54a"/></g><g class="sat2"><circle cx="200" cy="88" r="4" fill="#2659e8" fill-opacity=".5"/></g></svg></div><div class="dg dg-dots " aria-hidden="true"><i></i></div><div class="wrap">
 <div class="kicker rv">From joining to finishing</div><h2 class="rv">Your articleship, <span class="blue">stage by stage.</span></h2>
-<div class="stages mt32"><div class="stage-c rv"><span class="st-n">01</span><span class="tag blue">Before you join</span><h3 class="mt16">Get the right place</h3><ul class="st-l"><li><b>CV for articleship</b><span>Rewrite your CV around the work each firm does, in plain words.</span></li><li><b>Firm research</b><span>What the firm does, its clients' industries and what they'll ask you.</span></li><li><b>Mock interview</b><span>Practise the interview out loud, with feedback on every answer.</span></li></ul></div><div class="stage-c rv"><span class="st-n">02</span><span class="tag blue">Your first months</span><h3 class="mt16">Learn the work faster</h3><ul class="st-l"><li><b>Understand any file</b><span>Ask why each step in the file exists, using dummy figures.</span></li><li><b>Standards in plain words</b><span>Each standard or section explained with a small example.</span></li><li><b>Your own notes</b><span>Turn what you learn on the job into notes you keep.</span></li></ul></div><div class="stage-c rv"><span class="st-n">03</span><span class="tag blue">Every day</span><h3 class="mt16">Do the repeat work in minutes</h3><ul class="st-l"><li><b>Reconciliations</b><span>Bank, GSTR-2B vs books and 26AS, first pass with AI on dummy data.</span></li><li><b>Notices and letters</b><span>Summary of a notice, what it asks for and a draft reply.</span></li><li><b>Working papers</b><span>A first-draft working paper from the checks you ran.</span></li></ul></div><div class="stage-c rv"><span class="st-n">04</span><span class="tag blue">Before you finish</span><h3 class="mt16">Leave with skills you keep</h3><ul class="st-l"><li><b>Your own Skills and Projects</b><span>A Skill for one repeat task and a Project for your files, both on a free plan.</span></li><li><b>A portfolio</b><span>Show the workflows you built, without any client data.</span></li><li><b>Your next step</b><span>Job search, campus prep or your own practice, planned with AI.</span></li></ul></div></div></div></section>
+<div class="stages mt32"><div class="stage-c rv"><span class="st-n">01</span><span class="tag blue">Before you join</span><h3 class="mt16">Get the right place</h3><ul class="st-l"><li><b>CV for articleship</b><span>Rewrite your CV around the work each firm does, in plain words.</span></li><li><b>Firm research</b><span>What the firm does, its clients' industries and what they'll ask you.</span></li><li><b>Mock interview</b><span>Rehearse the interview out loud, with feedback on every answer.</span></li></ul></div><div class="stage-c rv"><span class="st-n">02</span><span class="tag blue">Your first months</span><h3 class="mt16">Learn the work faster</h3><ul class="st-l"><li><b>Understand any file</b><span>Ask why each step in the file exists, using dummy figures.</span></li><li><b>Standards in plain words</b><span>Each standard or section explained with a small example.</span></li><li><b>Your own notes</b><span>Turn what you learn on the job into notes you keep.</span></li></ul></div><div class="stage-c rv"><span class="st-n">03</span><span class="tag blue">Every day</span><h3 class="mt16">Do the repeat work in minutes</h3><ul class="st-l"><li><b>Reconciliations</b><span>Bank, GSTR-2B vs books and 26AS, first pass with AI on dummy data.</span></li><li><b>Notices and letters</b><span>Summary of a notice, what it asks for and a draft reply.</span></li><li><b>Working papers</b><span>A first-draft working paper from the checks you ran.</span></li></ul></div><div class="stage-c rv"><span class="st-n">04</span><span class="tag blue">Before you finish</span><h3 class="mt16">Leave with skills you keep</h3><ul class="st-l"><li><b>Your own Skills and Projects</b><span>A Skill for one repeat task and a Project for your files, both on a free plan.</span></li><li><b>A portfolio</b><span>Show the workflows you built, without any client data.</span></li><li><b>Your next step</b><span>Job search, campus prep or your own practice, planned with AI.</span></li></ul></div></div></div></section>
 
 <section class="sec" id="agent"><div class="dg dg-rings " aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="#2659e8">
 <circle cx="200" cy="200" r="190" stroke-opacity=".18" stroke-dasharray="2 9" stroke-width="2"/>
